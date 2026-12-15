@@ -1,3 +1,4 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 
 class Pilka {
@@ -18,6 +19,8 @@ public:
     void odbijOdScian(float szerokoscOkna);
     bool czySpadla(float wysokoscOkna) const;
     void rysuj(sf::RenderTarget& target) const;
+
+    void ustawY(float nowyY);
 
     float wezX() const;
     float wezY() const;

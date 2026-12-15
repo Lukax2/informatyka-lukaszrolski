@@ -1,3 +1,4 @@
+
 #include "pilka.h"
 
 Pilka::Pilka(float x, float y, float vx, float vy, float promien)
@@ -58,3 +59,9 @@ float Pilka::wezY() const { return y; }
 float Pilka::wezVx() const { return vx; }
 float Pilka::wezVy() const { return vy; }
 float Pilka::wezPromien() const { return promien; }
+
+void Pilka::ustawY(float nowyY)
+{
+    y = nowyY;
+    shape.setPosition({x,y});
+}
