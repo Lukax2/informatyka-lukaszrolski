@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include "paletka.h"
+#include "sterowanie.h"
 
 int main()
 {
@@ -7,6 +8,7 @@ int main()
     window.setFramerateLimit(60);
 
     paletka p(400.f, 550.f, 100.f, 20.f, 8.f);
+    Sterowanie sterowanie;
 
     while (window.isOpen())
     {
@@ -16,9 +18,17 @@ int main()
                 window.close();
         }
 
+        StanWejscia wejscie = sterowanie.odczytaj();
+        if (wejscie.lewo)
+            p.ruchLewo();
+        if (wejscie.prawo)
+            p.ruchPrawo();
+        p.ograniczDoGranic(800.f);
+
         window.clear();
         p.rysuj(window);
         window.display();
-    };
+    }
+
     return 0;
 }
