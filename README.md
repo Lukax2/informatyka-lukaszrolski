@@ -49,3 +49,4 @@
 
 ## Update'y
 - **2026-12-15** - README, wstepny model klas
+- **2026-12-15** - main.cpp, paletka .h, .cpp
