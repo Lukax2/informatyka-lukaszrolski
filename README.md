@@ -38,7 +38,7 @@
 
 
 ## Plan
-- [ ] 1. okno,paletka i piłka
+- [x] 1. okno,paletka i piłka
 - [ ] 2. odbicie piłki od paletki
 - [ ] 3. klocki i logika klocków 
 - [ ] 4. menu i stany (maszyna stanów)
@@ -51,3 +51,5 @@
 ## Update'y
 - **2026-12-15** - README, wstepny model klas
 - **2026-12-15** - main.cpp, paletka .h, .cpp
+- **2026-12-15** - implementacja sterowania w sterowanie.h, .cpp
+- **2026-12-15** - dodanie sterowania paletką w main.cpp
