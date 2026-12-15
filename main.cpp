@@ -2,6 +2,7 @@
 #include "paletka.h"
 #include "pilka.h"
 #include "sterowanie.h"
+#include "kolizje.h"
 
 int main()
 {
@@ -29,6 +30,7 @@ int main()
 
         pilka.ruch();
         pilka.odbijOdScian(800.f);
+        Kolizje::pilkaPaletka(pilka, p);
 
         window.clear();
         p.rysuj(window);
