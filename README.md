@@ -15,12 +15,14 @@
 
 ## Model
 
-Klasa           | Co robi
-`Paddle`        | Pozycja/Ruch paletki
-`Ball`          | Pozycja/Ruch piłki + odbicia jej
-`Brick`         | Klocki, hp/trafienie/zniszczenie
-`Game`          | Reguły gry, koordynacja obiektów
-`Menu`          | Nawigacja po menu i pozycje
+| Klasa    | Co robi                                  |
+|----------|------------------------------------------|
+| `Paddle` | Pozycja/ruch paletki                     |
+| `Ball`   | Pozycja/ruch piłki + odbicia             |
+| `Brick`  | Klocki, HP/trafienie/zniszczenie         |
+| `Game`   | Reguły gry, koordynacja obiektów         |
+| `Menu`   | Nawigacja po menu i pozycje              |
+
 
 
 ## założenia
