@@ -1,1 +1,49 @@
 ŁUKASZ ROLSKI - INFORMATYKA 2
+
+# Temat projektu to Arkanoid w C++
+
+- Wybrałem pomysł gry, którą robiliśmy na zajęciach projektowych, w języku C++ oraz biblioteki graficznej SFML.
+
+## Zasady gry
+- Menu głowne posiada 4 opcje: Start, Wczytaj grę, Ostatnie Wyniki, Wyjście.
+- Gracz steruję paletką która jest umieszczona w dolnej części ekranu przyciskami A/D lub strzałkami
+- Piłka odbija się od paletki oraz bloków.
+- Każdy z bloczków ma 3HP, po każdym HIT przez piłkę traci -1HP, aż do zniknięcia klocka (kiedy HP = 0)
+- Zbicie wszystkich bloczków kończy poziom
+- Piłka która spadnie w doł (Brak trafienia paletką) kończy gre //Planuje Dodanie 2 Serduszek na każde podejście 
+
+
+## Model
+
+Klasa           | Co robi
+`Paddle`        | Pozycja/Ruch paletki
+`Ball`          | Pozycja/Ruch piłki + odbicia jej
+`Brick`         | Klocki, hp/trafienie/zniszczenie
+`Game`          | Reguły gry, koordynacja obiektów
+`Menu`          | Nawigacja po menu i pozycje
+
+
+## założenia
+
+- logika gry oddzielone od rysowania i inputów z klawiatury
+- Pola prywatne, publiczne tylko z potrzebnymi metodami
+- Klocki w `std::vecotr`
+
+## Gameplay
+- x
+
+
+
+## Plan
+- [ ] 1. okno,paletka i piłka
+- [ ] 2. odbicie piłki od paletki
+- [ ] 3. klocki i logika klocków 
+- [ ] 4. menu i stany (maszyna stanów)
+- [ ] 5. System przegrania - zapis gry do pliku
+- [ ] 6. odczyt zapisu /Resume gr
+- [ ] 7. Wynik jako SCORE + zapis i odczyt
+- [ ] 8. tbd.
+
+
+## Update'y
+- **2026-12-15** - README, wstepny model klas
