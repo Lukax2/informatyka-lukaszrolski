@@ -68,3 +68,29 @@ void Gra::rysuj(sf::RenderTarget& target) const
         klocek.rysuj(target);
     }
 }
+
+StanGry Gra::capture() const
+{
+    StanGry stan;
+    stan.paletkaX = p.WezX();
+    stan.pilkaX = pilka.wezX();
+    stan.pilkaY = pilka.wezY();
+    stan.vx = pilka.wezVx();
+    stan.vy = pilka.wezVy();
+
+    for (const auto& klocek : klocki) {
+        if (!klocek.czyZniszczony())
+            stan.bloki.push_back({klocek.wezX(), klocek.wezY(), klocek.wezHp()});
+    }
+    return stan;
+}
+
+void Gra::restore(const StanGry& stan)
+{
+    p = paletka(stan.paletkaX, 550.f, 100.f, 20.f, 8.f);
+    pilka = Pilka(stan.pilkaX, stan.pilkaY, stan.vx, stan.vy, 8.f);
+
+    klocki.clear();
+    for (const auto& b : stan.bloki)
+        klocki.emplace_back(b.x, b.y, 130.f, 25.f, b.hp);
+}

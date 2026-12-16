@@ -34,11 +34,19 @@ int main()
                             gra.reset();
                             czy_wMenu = false;
                         }
+                        if (menu.getSelectedItem() == 1) {
+                            StanGry stan;
+                            if (stan.loadFromFile("savegame.txt")) {
+                                gra.restore(stan);
+                                czy_wMenu = false;
+                            }
+                        }
                         if (menu.getSelectedItem() == 3) {
                             window.close();
                         }
                     }
                 } else if (klawisz->code == sf::Keyboard::Key::Escape) {
+                    gra.capture().saveToFile("savegame.txt");
                     czy_wMenu = true;
                 }
             }

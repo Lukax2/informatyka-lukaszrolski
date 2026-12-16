@@ -5,6 +5,7 @@
 #include "pilka.h"
 #include "klocek.h"
 #include "sterowanie.h"
+#include "stanGry.h"
 
 class Gra {
 private:
@@ -22,4 +23,7 @@ public:
     void aktualizuj(const StanWejscia& wejscie);
     bool czyKoniec() const;
     void rysuj(sf::RenderTarget& target) const;
+
+    StanGry capture() const;
+    void restore(const StanGry& stan);
 };
