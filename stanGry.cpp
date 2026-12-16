@@ -1,0 +1,33 @@
+#include "stanGry.h"
+#include <fstream>
+
+bool StanGry::saveToFile(const std::string& plik) const
+{
+    std::ofstream file(plik);
+    if (!file)
+        return false;
+
+    file << paletkaX << '\n';
+    file << pilkaX << ' ' << pilkaY << ' ' << vx << ' ' << vy << '\n';
+    file << bloki.size() << '\n';
+    for (const auto& b : bloki)
+        file << b.x << ' ' << b.y << ' ' << b.hp << '\n';
+    return true;
+}
+
+bool StanGry::loadFromFile(const std::string& plik)
+{
+    std::ifstream file(plik);
+    std::size_t ile = 0;
+    if (!(file >> paletkaX >> pilkaX >> pilkaY >> vx >> vy >> ile))
+        return false;
+
+    bloki.clear();
+    BlockData b;
+    for (std::size_t i = 0; i < ile; i++) {
+        if (!(file >> b.x >> b.y >> b.hp))
+            return false;
+        bloki.push_back(b);
+    }
+    return true;
+}
