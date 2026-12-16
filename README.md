@@ -30,7 +30,7 @@
 
 - logika gry oddzielone od rysowania i inputów z klawiatury
 - Pola prywatne, publiczne tylko z potrzebnymi metodami
-- Klocki w `std::vecotr`
+- Klocki w `std::vector`
 
 ## Gameplay
 - x
@@ -39,8 +39,8 @@
 
 ## Plan
 - [x] 1. okno,paletka i piłka
-- [ ] 2. odbicie piłki od paletki
-- [ ] 3. klocki i logika klocków 
+- [x] 2. odbicie piłki od paletki
+- [x] 3. klocki i logika klocków 
 - [ ] 4. menu i stany (maszyna stanów)
 - [ ] 5. System przegrania - zapis gry do pliku
 - [ ] 6. odczyt zapisu /Resume gr
@@ -53,3 +53,4 @@
 - **2026-12-15** - main.cpp, paletka .h, .cpp
 - **2026-12-15** - implementacja sterowania w sterowanie.h, .cpp
 - **2026-12-15** - dodanie sterowania paletką w main.cpp
+- **2026-12-16** - dodanie klocków i logika kolizja pilka-klocek
