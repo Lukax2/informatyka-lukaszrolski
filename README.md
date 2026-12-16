@@ -8,7 +8,7 @@
 - Menu głowne posiada 4 opcje: Start, Wczytaj grę, Ostatnie Wyniki, Wyjście.
 - Gracz steruję paletką która jest umieszczona w dolnej części ekranu przyciskami A/D lub strzałkami
 - Piłka odbija się od paletki oraz bloków.
-- Każdy z bloczków ma 3HP, po każdym HIT przez piłkę traci -1HP, aż do zniknięcia klocka (kiedy HP = 0)
+- Każdy z bloczków ma 1-3HP(odroznienie kolorem), po każdym HIT przez piłkę traci -1HP, aż do zniknięcia klocka (kiedy HP = 0)
 - Zbicie wszystkich bloczków kończy poziom
 - Piłka która spadnie w doł (Brak trafienia paletką) kończy gre //Planuje Dodanie 2 Serduszek na każde podejście 
 
@@ -23,7 +23,8 @@
 | `Gra`         | Reguły gry, koordynacja obiektów                |
 | `Menu`        | Nawigacja po menu i pozycje                     |
 | `Sterowanie`  | Zbieranie inputów, zamiana klawiszy na polecenia |
-
+| `Kolizje`     | Kolizje piłki z paletką i klockami              |
+| `StanGry`     | Zapis i odczyt stanu gry z pliku                |
 
 
 ## założenia
@@ -42,8 +43,8 @@
 - [x] 2. odbicie piłki od paletki
 - [x] 3. klocki i logika klocków 
 - [x] 4. menu i stany (maszyna stanów)
-- [ ] 5. System przegrania - zapis gry do pliku
-- [ ] 6. odczyt zapisu /Resume gr
+- [x] 5. System przegrania - zapis gry do pliku
+- [x] 6. odczyt zapisu /Resume gry
 - [ ] 7. Wynik jako SCORE + zapis i odczyt
 - [ ] 8. tbd.
 
@@ -55,4 +56,6 @@
 - **2026-12-15** - dodanie sterowania paletką w main.cpp
 - **2026-12-16** - dodanie klocków i logika kolizja pilka-klocek
 - **2026-12-16** - dodanie menu, implementacja menu
-- **2026-12-16** - naprawienie błędu; nowa gra nie restartowała progresu
+- **2026-12-16** - naprawnienie menu, reset gry i warunek wygranej (zbicie wszystkich klockow)
+- **2026-12-16** - klasa Gra
+- **2026-12-16** - zapis i odczyt stanu gry (StanGry)
