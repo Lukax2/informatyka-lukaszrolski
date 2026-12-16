@@ -17,3 +17,21 @@ bool Kolizje::pilkaPaletka(Pilka& pilka, const paletka& pal)
     }
     return false;
 }
+
+bool Kolizje::pilkaKlocek(Pilka& pilka, Klocek& klocek)
+{
+    float r = pilka.wezPromien();
+    sf::FloatRect ramkaPilki({pilka.wezX() - r, pilka.wezY() - r}, {2 * r, 2 * r});
+
+    auto kolizja = ramkaPilki.findIntersection(klocek.wezGranice());
+    if (!kolizja)
+        return false;
+
+    if (kolizja->size.x < kolizja->size.y)
+        pilka.odbijX();
+    else
+        pilka.odbijY();
+
+    klocek.trafienie();
+    return true;
+}

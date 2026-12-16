@@ -3,7 +3,11 @@
 Klocek::Klocek(float x, float y, float szerokosc, float wysokosc, int hp) : x(x), y(y), szerokosc(szerokosc), wysokosc(wysokosc), hp(hp)
 {
     shape.setPosition({x, y});
-    shape.
+    shape.setSize({szerokosc, wysokosc});
+    shape.setOutlineThickness(1.f);
+    shape.setOutlineColor(sf::Color::Black);
+    aktualizujKolor();
+
 }
 
 void Klocek::trafienie()
@@ -44,4 +48,7 @@ float Klocek::wezSzerokosc() const {return szerokosc;}
 float Klocek::wezWysokosc() const {return wysokosc;}
 int Klocek::wezHp() const {return hp;}
 
-void a(int a, int b, int c) : 
+sf::FloatRect Klocek::wezGranice() const
+{
+    return sf::FloatRect({x, y}, {szerokosc, wysokosc});
+}

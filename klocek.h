@@ -1,3 +1,4 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 
 class Klocek{
@@ -7,6 +8,7 @@ private:
     int hp;
     float szerokosc;
     float wysokosc;
+    sf::RectangleShape shape;
 
     void aktualizujKolor();
 
@@ -24,5 +26,5 @@ public:
     float wezWysokosc() const;
     int wezHp() const;
 
-    void a(int a, int b, int c)
+    sf::FloatRect wezGranice() const;
 };
