@@ -7,6 +7,18 @@
 #include "kolizje.h"
 #include "menu.h"
 
+std::vector<Klocek> zbudujKlocki()
+{
+    std::vector<Klocek> klocki;
+    for (int w = 0; w < 7; w++) {
+        for (int k = 0; k < 6; k++) {
+            int hp = (w < 1) ? 3 : (w < 3) ? 2 : 1;
+            klocki.emplace_back(k * 134.f, 50.f + w * 27.f, 130.f, 25.f, hp);
+        }
+    }
+    return klocki;
+}
+
 int main()
 {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Arkanoid");
@@ -17,21 +29,9 @@ int main()
     Sterowanie sterowanie;
     Menu menu(800.f, 600.f);
 
-    const float SZER_KLOCKA = 130.f;
-    const float WYS_KLOCKA = 25.f;
-    const float ODSTEP_X = 4.f;
-    const float ODSTEP_Y = 2.f;
-    const float MARGINES_GORNY = 50.f;
-
     bool czy_wMenu = true;
 
-    std::vector<Klocek> klocki;
-    for (int w = 0; w < 7; w++){
-        for (int k = 0; k < 6; k++){
-            int hp = (w < 1) ? 3 : (w < 3) ? 2 : 1;
-                klocki.emplace_back(k * (SZER_KLOCKA + ODSTEP_X),MARGINES_GORNY + w * (WYS_KLOCKA + ODSTEP_Y), SZER_KLOCKA, WYS_KLOCKA, hp);
-        }
-    }
+    std::vector<Klocek> klocki = zbudujKlocki();
 
 
     while (window.isOpen())
@@ -50,9 +50,14 @@ int main()
 
                     if (klawisz->code == sf::Keyboard::Key::Enter) {
                         if (menu.getSelectedItem() == 0) {
-                            czy_wMenu = false;
-                        }
+                            if (menu.getSelectedItem() == 0) {
+                            p = paletka(400.f, 550.f, 100.f, 20.f, 8.f);
+                            pilka = Pilka(400.f, 400.f, 4.f, 3.f, 8.f);
+                            klocki = zbudujKlocki();
 
+                            czy_wMenu = false;
+                            }
+                        }
                         if (menu.getSelectedItem() == 3) {
                             window.close();
                         }
