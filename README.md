@@ -41,7 +41,7 @@
 - [x] 1. okno,paletka i piłka
 - [x] 2. odbicie piłki od paletki
 - [x] 3. klocki i logika klocków 
-- [ ] 4. menu i stany (maszyna stanów)
+- [x] 4. menu i stany (maszyna stanów)
 - [ ] 5. System przegrania - zapis gry do pliku
 - [ ] 6. odczyt zapisu /Resume gr
 - [ ] 7. Wynik jako SCORE + zapis i odczyt
@@ -54,3 +54,5 @@
 - **2026-12-15** - implementacja sterowania w sterowanie.h, .cpp
 - **2026-12-15** - dodanie sterowania paletką w main.cpp
 - **2026-12-16** - dodanie klocków i logika kolizja pilka-klocek
+- **2026-12-16** - dodanie menu, implementacja menu
+- **2026-12-16** - naprawienie błędu; nowa gra nie restartowała progresu
