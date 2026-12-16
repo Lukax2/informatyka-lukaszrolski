@@ -1,3 +1,5 @@
+#pragma once
+
 struct StanWejscia {
     bool lewo = false;
     bool prawo = false;
