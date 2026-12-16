@@ -50,13 +50,12 @@ int main()
 
                     if (klawisz->code == sf::Keyboard::Key::Enter) {
                         if (menu.getSelectedItem() == 0) {
-                            if (menu.getSelectedItem() == 0) {
                             p = paletka(400.f, 550.f, 100.f, 20.f, 8.f);
                             pilka = Pilka(400.f, 400.f, 4.f, 3.f, 8.f);
                             klocki = zbudujKlocki();
 
                             czy_wMenu = false;
-                            }
+                            
                         }
                         if (menu.getSelectedItem() == 3) {
                             window.close();
@@ -90,6 +89,17 @@ int main()
                         continue;
                     if (Kolizje::pilkaKlocek(pilka, klocek))
                         break;      
+                }
+
+                bool wszystkieKlockiRozwalone = true;
+                for(const auto& klocek : klocki){
+                    if(!klocek.czyZniszczony()){
+                        wszystkieKlockiRozwalone = false;
+                    }
+                }
+
+                if(wszystkieKlockiRozwalone == true){
+                    czy_wMenu = true;
                 }
             }
 
