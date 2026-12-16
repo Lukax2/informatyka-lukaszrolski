@@ -1,0 +1,25 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+#include <vector>
+#include "paletka.h"
+#include "pilka.h"
+#include "klocek.h"
+#include "sterowanie.h"
+
+class Gra {
+private:
+    paletka p;
+    Pilka pilka;
+    std::vector<Klocek> klocki;
+
+    void zbudujKlocki();
+    bool wszystkieZbite() const;
+
+public:
+    Gra();
+
+    void reset();
+    void aktualizuj(const StanWejscia& wejscie);
+    bool czyKoniec() const;
+    void rysuj(sf::RenderTarget& target) const;
+};
