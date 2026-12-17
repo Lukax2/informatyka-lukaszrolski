@@ -16,6 +16,8 @@ private:
     void zbudujKlocki();
     bool wszystkieZbite() const;
 
+    int wynik = 0;
+
 public:
     Gra();
 
@@ -26,4 +28,6 @@ public:
 
     StanGry capture() const;
     void restore(const StanGry& stan);
+
+    int wezWynik() const;
 };

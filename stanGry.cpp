@@ -6,7 +6,8 @@ bool StanGry::saveToFile(const std::string& plik) const
     std::ofstream file(plik);
     if (!file)
         return false;
-
+        
+    file << wynik << '\n';
     file << paletkaX << '\n';
     file << pilkaX << ' ' << pilkaY << ' ' << vx << ' ' << vy << '\n';
     file << bloki.size() << '\n';
@@ -19,7 +20,7 @@ bool StanGry::loadFromFile(const std::string& plik)
 {
     std::ifstream file(plik);
     std::size_t ile = 0;
-    if (!(file >> paletkaX >> pilkaX >> pilkaY >> vx >> vy >> ile))
+    if (!(file >> wynik >> paletkaX >> pilkaX >> pilkaY >> vx >> vy >> ile))
         return false;
 
     bloki.clear();

@@ -12,6 +12,12 @@ int main()
     Sterowanie sterowanie;
     Menu menu(800.f, 600.f);
 
+    sf::Font font;
+    if (!font.openFromFile("arial.ttf"))
+        return 1;
+    sf::Text tekstWyniku(font, "", 20);
+    tekstWyniku.setPosition({10.f, 10.f});
+
     bool czy_wMenu = true;
 
 
@@ -65,6 +71,8 @@ int main()
             menu.draw(window);
         } else {
             gra.rysuj(window);
+            tekstWyniku.setString("Wynik: " + std::to_string(gra.wezWynik()));
+            window.draw(tekstWyniku);
         }
         window.display();
     }

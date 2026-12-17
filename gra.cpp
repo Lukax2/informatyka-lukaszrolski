@@ -13,6 +13,7 @@ void Gra::reset()
     p = paletka(400.f, 550.f, 100.f, 20.f, 8.f);
     pilka = Pilka(400.f, 400.f, 4.f, 3.f, 8.f);
     zbudujKlocki();
+    wynik = 0;
 }
 
 void Gra::zbudujKlocki()
@@ -41,8 +42,10 @@ void Gra::aktualizuj(const StanWejscia& wejscie)
     for (auto& klocek : klocki) {
         if (klocek.czyZniszczony())
             continue;
-        if (Kolizje::pilkaKlocek(pilka, klocek))
+        if (Kolizje::pilkaKlocek(pilka, klocek)) {
+            wynik += 1;
             break;
+        }
     }
 }
 
@@ -72,6 +75,7 @@ void Gra::rysuj(sf::RenderTarget& target) const
 StanGry Gra::capture() const
 {
     StanGry stan;
+    stan.wynik = wynik;
     stan.paletkaX = p.WezX();
     stan.pilkaX = pilka.wezX();
     stan.pilkaY = pilka.wezY();
@@ -87,10 +91,16 @@ StanGry Gra::capture() const
 
 void Gra::restore(const StanGry& stan)
 {
+    wynik = stan.wynik;
     p = paletka(stan.paletkaX, 550.f, 100.f, 20.f, 8.f);
     pilka = Pilka(stan.pilkaX, stan.pilkaY, stan.vx, stan.vy, 8.f);
 
     klocki.clear();
     for (const auto& b : stan.bloki)
         klocki.emplace_back(b.x, b.y, 130.f, 25.f, b.hp);
+}
+
+int Gra::wezWynik() const
+{
+    return wynik;
 }

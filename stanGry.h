@@ -8,6 +8,7 @@ struct BlockData {
 };
 
 struct StanGry {
+    int wynik = 0;
     float paletkaX = 0;
     float pilkaX = 0, pilkaY = 0, vx = 0, vy = 0;
     std::vector<BlockData> bloki;
