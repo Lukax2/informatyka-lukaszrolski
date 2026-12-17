@@ -15,17 +15,17 @@
 
 ## Model
 
-| Klasa         | Co robi                                         |
-|---------------|-------------------------------------------------|
-| `Paletka`     | Pozycja i ruch paletki                          |
-| `Pilka`       | Pozycja, ruch i odbicia piłki                   |
-| `Klocek`      | HP, trafienie, zniszczenie klocka               |
-| `Gra`         | Reguły gry, koordynacja obiektów                |
-| `Menu`        | Nawigacja po menu i pozycje                     |
-| `Sterowanie`  | Zbieranie inputów, zamiana klawiszy na polecenia |
-| `Kolizje`     | Kolizje piłki z paletką i klockami              |
-| `StanGry`     | Zapis i odczyt stanu gry z pliku                |
-
+| Klasa         | Co robi                                                  |
+|---------------|----------------------------------------------------------|
+| `paletka`     | Pozycja i ruch paletki                                   |
+| `Pilka`       | Pozycja, ruch i odbicia piłki                            |
+| `Klocek`      | HP, trafienie, zniszczenie klocka                        |
+| `Kolizje`     | Kolizje piłki z paletką i klockami                       |
+| `Gra`         | Reguły gry, wynik, koordynacja obiektów                  |
+| `Menu`        | Nawigacja po menu i pozycje                              |
+| `Sterowanie`  | Zbieranie inputów, zamiana klawiszy na polecenia         |
+| `StanGry`     | Dane do zapisu i odczytu gry z pliku (`savegame.txt`)    |
+| `Wyniki`      | Zapis i odczyt listy wyników (`wyniki.txt`)              |
 
 ## założenia
 
@@ -45,7 +45,7 @@
 - [x] 4. menu i stany (maszyna stanów)
 - [x] 5. System przegrania - zapis gry do pliku
 - [x] 6. odczyt zapisu /Resume gry
-- [ ] 7. Wynik jako SCORE + zapis i odczyt
+- [x] 7. Wynik jako SCORE + zapis i odczyt
 - [ ] 8. tbd.
 
 
@@ -59,3 +59,6 @@
 - **2026-12-16** - naprawnienie menu, reset gry i warunek wygranej (zbicie wszystkich klockow)
 - **2026-12-16** - klasa Gra
 - **2026-12-16** - zapis i odczyt stanu gry (StanGry)
+- **2026-12-17** - dodanie klasy wynik
+- **2026-12-17** - dodanie wyniku do zapisu gry (StanGry)
+- **2026-12-17** - wynik  i lista ostatnich wyników (klasa Wyniki)

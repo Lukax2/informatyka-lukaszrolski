@@ -1,7 +1,9 @@
 #include <SFML/Graphics.hpp>
+#include <vector>
 #include "gra.h"
 #include "sterowanie.h"
 #include "menu.h"
+#include "wyniki.h"
 
 int main()
 {
@@ -11,14 +13,18 @@ int main()
     Gra gra;
     Sterowanie sterowanie;
     Menu menu(800.f, 600.f);
+    Wyniki wyniki("wyniki.txt");
 
     sf::Font font;
     if (!font.openFromFile("arial.ttf"))
         return 1;
     sf::Text tekstWyniku(font, "", 20);
     tekstWyniku.setPosition({10.f, 10.f});
+    sf::Text tekstListy(font, "", 30);
+    tekstListy.setPosition({280.f, 150.f});
 
     bool czy_wMenu = true;
+    bool pokazWyniki = false;
 
 
     while (window.isOpen())
@@ -29,7 +35,10 @@ int main()
                 window.close();
 
             if (const auto* klawisz = event->getIf<sf::Event::KeyPressed>()) {
-                if (czy_wMenu) {
+                if (pokazWyniki) {
+                    if (klawisz->code == sf::Keyboard::Key::Escape)
+                        pokazWyniki = false;
+                } else if (czy_wMenu) {
                     if (klawisz->code == sf::Keyboard::Key::Up)
                         menu.przesunG();
                     if (klawisz->code == sf::Keyboard::Key::Down)
@@ -47,6 +56,21 @@ int main()
                                 czy_wMenu = false;
                             }
                         }
+                        if (menu.getSelectedItem() == 2) {
+                            std::string lista = "Ostatnie wyniki:\n";
+                            std::vector<int> wszystkie = wyniki.wczytaj();
+
+                            int start = 0;
+                            if (wszystkie.size() > 5)
+                                start = wszystkie.size() - 5;
+
+                            for (int i = start; i < wszystkie.size(); i++) {
+                                lista += std::to_string(wszystkie[i]) + "\n";
+                            }
+
+                            tekstListy.setString(lista + "\nEsc - powrot");
+                            pokazWyniki = true;
+                        }
                         if (menu.getSelectedItem() == 3) {
                             window.close();
                         }
@@ -62,12 +86,16 @@ int main()
             if (!czy_wMenu){
                 gra.aktualizuj(wejscie);
 
-                if (gra.czyKoniec())
+                if (gra.czyKoniec()) {
+                    wyniki.dopisz(gra.wezWynik());
                     czy_wMenu = true;
+                }
             }
 
         window.clear();
-        if (czy_wMenu) {
+        if (pokazWyniki) {
+            window.draw(tekstListy);
+        } else if (czy_wMenu) {
             menu.draw(window);
         } else {
             gra.rysuj(window);
