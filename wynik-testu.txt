@@ -1,0 +1,41 @@
+// Test z godziny 21:49 18-12-2026
+
+PS D:\informatyka-lukaszrolski> g++ -std=c++17 -g testy.cpp pilka.cpp paletka.cpp klocek.cpp kolizje.cpp stanGry.cpp wyniki.cpp -o testy.exe -lsfml-graphics -lsfml-window -lsfml-system
+PS D:\informatyka-lukaszrolski> .\testy.exe
+OK     klocek z 2 HP nie jest zniszczony
+OK     trafienie zmniejsza HP o 1
+OK     klocek z 1 HP nadal istnieje
+OK     klocek z 0 HP jest zniszczony
+OK     HP nie spada ponizej 0
+OK     ruch przesuwa pilke o predkosc
+OK     odbijX odwraca vx
+OK     odbijY odwraca vy
+OK     odbicie od lewej sciany
+OK     odbicie od prawej sciany
+OK     pilka pod ekranem spadla
+OK     pilka na ekranie nie spadla
+OK     ruchLewo przesuwa o szybkosc
+OK     ruchPrawo przesuwa o szybkosc
+OK     paletka nie wychodzi za lewa krawedz
+OK     paletka nie wychodzi za prawa krawedz
+OK     pilka spadajaca na paletke jest wykryta
+OK     po odbiciu od paletki pilka leci w gore
+OK     pilka obok paletki nie odbija sie
+OK     pilka uderzajaca w klocek jest wykryta
+OK     uderzenie zabiera klocku 1 HP
+OK     pilka odbija sie od dolu klocka
+OK     pilka daleko od klocka nie koliduje
+OK     zapis stanu do pliku sie udaje
+OK     odczyt stanu z pliku sie udaje
+OK     wynik zgadza sie po odczycie
+OK     paletka zgadza sie po odczycie
+OK     predkosc pilki zgadza sie po odczycie
+OK     liczba klockow zgadza sie po odczycie
+OK     HP klocka zgadza sie po odczycie
+OK     brak pliku zwraca blad
+OK     pusty plik daje pusta liste wynikow
+OK     dwa dopisane wyniki sa na liscie
+OK     wyniki sa w kolejnosci dopisywania
+
+Wszystkie testy przeszly.
+PS D:\informatyka-lukaszrolski> 
