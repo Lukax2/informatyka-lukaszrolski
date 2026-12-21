@@ -34,7 +34,20 @@
 - Klocki w `std::vector`
 
 ## Gameplay
-- x
+- Strzałki góra/dół: wybór W menu, Enter: zatwierdzenie
+- A/D lub strzałki: pruch paletką
+- Esc w grze: zapis i powrót do menu
+
+## Jak zbudować i uruchomic
+Gra:
+```
+g++ -std=c++17 main.cpp gra.cpp stanGry.cpp wyniki.cpp paletka.cpp pilka.cpp sterowanie.cpp kolizje.cpp klocek.cpp specjalnyKlocek.cpp menu.cpp -o arkanoid.exe -lsfml-graphics -lsfml-window -lsfml-system
+```
+
+Testy jednostkowe:
+```
+g++ -std=c++17 testy.cpp pilka.cpp paletka.cpp klocek.cpp specjalnyKlocek.cpp kolizje.cpp stanGry.cpp wyniki.cpp -o testy.exe -lsfml-graphics -lsfml-window -lsfml-system
+```
 
 
 
@@ -46,7 +59,8 @@
 - [x] 5. System przegrania - zapis gry do pliku
 - [x] 6. odczyt zapisu /Resume gry
 - [x] 7. Wynik jako SCORE + zapis i odczyt
-- [ ] 8. tbd.
+- [x] 8. testy jednostkowe
+- [x] 9. dynamiczne klocki i złoty klocek
 
 
 ## Update'y
@@ -62,3 +76,6 @@
 - **2026-12-17** - dodanie klasy wynik
 - **2026-12-17** - dodanie wyniku do zapisu gry (StanGry)
 - **2026-12-17** - wynik  i lista ostatnich wyników (klasa Wyniki)
+- **2026-12-18** - testy jednostkowe
+- **2026-12-21** - maszyna stanów i enum Opcja w menu
+- **2026-12-21** - unique_ptr w klasie Gra i KlocekZloty
