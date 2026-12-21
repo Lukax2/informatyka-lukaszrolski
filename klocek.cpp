@@ -1,13 +1,12 @@
 #include "klocek.h"
 
-Klocek::Klocek(float x, float y, float szerokosc, float wysokosc, int hp) : x(x), y(y), szerokosc(szerokosc), wysokosc(wysokosc), hp(hp)
+Klocek::Klocek(float x, float y, float szerokosc, float wysokosc, int hp) : x(x), y(y), hp(hp), szerokosc(szerokosc), wysokosc(wysokosc)
 {
     shape.setPosition({x, y});
     shape.setSize({szerokosc, wysokosc});
     shape.setOutlineThickness(1.f);
     shape.setOutlineColor(sf::Color::Black);
     aktualizujKolor();
-
 }
 
 void Klocek::trafienie()
@@ -25,14 +24,28 @@ bool Klocek::czyZniszczony() const
 
 void Klocek::aktualizujKolor()
 {
+    shape.setFillColor(kolor());
+}
+
+sf::Color Klocek::kolor() const
+{
     switch (hp){
-        case 0: shape.setFillColor(sf::Color::Transparent); break;
-        case 1: shape.setFillColor(sf::Color::Red); break;
-        case 2: shape.setFillColor(sf::Color::Green); break;
-        case 3: shape.setFillColor(sf::Color::Blue); break;
+        case 1: return sf::Color::Red;
+        case 2: return sf::Color::Green;
+        case 3: return sf::Color::Blue;
+        default: return sf::Color::Transparent;
     }
 }
- 
+
+int Klocek::punkty() const
+{
+    return 1;
+}
+
+int Klocek::typ() const
+{
+    return 0;
+}
 
 void Klocek::rysuj(sf::RenderTarget& target) const
 {
@@ -40,7 +53,6 @@ void Klocek::rysuj(sf::RenderTarget& target) const
         target.draw(shape);
     }
 }
-
 
 float Klocek::wezX() const {return x;}
 float Klocek::wezY() const {return y;}

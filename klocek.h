@@ -10,10 +10,12 @@ private:
     float wysokosc;
     sf::RectangleShape shape;
 
+protected:
     void aktualizujKolor();
 
 public:
     Klocek(float x, float y, float szerokosc, float wysokosc, int hp);
+    virtual ~Klocek() = default;
 
     void trafienie();
     bool czyZniszczony() const;
@@ -27,4 +29,8 @@ public:
     int wezHp() const;
 
     sf::FloatRect wezGranice() const;
+
+    virtual sf::Color kolor() const;
+    virtual int punkty() const;
+    virtual int typ() const;
 };

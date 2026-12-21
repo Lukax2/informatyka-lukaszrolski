@@ -5,6 +5,7 @@
 struct BlockData {
     float x, y;
     int hp;
+    int typ = 0;
 };
 
 struct StanGry {

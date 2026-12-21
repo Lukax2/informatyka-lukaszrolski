@@ -12,7 +12,7 @@ bool StanGry::saveToFile(const std::string& plik) const
     file << pilkaX << ' ' << pilkaY << ' ' << vx << ' ' << vy << '\n';
     file << bloki.size() << '\n';
     for (const auto& b : bloki)
-        file << b.x << ' ' << b.y << ' ' << b.hp << '\n';
+        file << b.x << ' ' << b.y << ' ' << b.hp << ' ' << b.typ << '\n';
     return true;
 }
 
@@ -26,7 +26,7 @@ bool StanGry::loadFromFile(const std::string& plik)
     bloki.clear();
     BlockData b;
     for (std::size_t i = 0; i < ile; i++) {
-        if (!(file >> b.x >> b.y >> b.hp))
+        if (!(file >> b.x >> b.y >> b.hp >> b.typ))
             return false;
         bloki.push_back(b);
     }

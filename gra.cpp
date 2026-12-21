@@ -1,5 +1,6 @@
 #include "gra.h"
 #include "kolizje.h"
+#include "specjalnyKlocek.h"
 
 Gra::Gra()
     : p(400.f, 550.f, 100.f, 20.f, 8.f),
@@ -22,7 +23,8 @@ void Gra::zbudujKlocki()
     for (int w = 0; w < 7; w++) {
         for (int k = 0; k < 6; k++) {
             int hp = (w < 1) ? 3 : (w < 3) ? 2 : 1;
-            klocki.emplace_back(k * 134.f, 50.f + w * 27.f, 130.f, 25.f, hp);
+            int typ = (w == 0 && k % 2 == 0) ? 1 : 0;
+            klocki.push_back(stworzKlocek(typ, k * 134.f, 50.f + w * 27.f, hp));
         }
     }
 }
@@ -39,28 +41,26 @@ void Gra::aktualizuj(const StanWejscia& wejscie)
     pilka.odbijOdScian(800.f);
     Kolizje::pilkaPaletka(pilka, p);
 
-    for (auto& klocek : klocki) {
-        if (klocek.czyZniszczony())
-            continue;
-        if (Kolizje::pilkaKlocek(pilka, klocek)) {
-            wynik += 1;
+    for (std::size_t i = 0; i < klocki.size(); i++) {
+        if (Kolizje::pilkaKlocek(pilka, *klocki[i])) {
+            wynik += klocki[i]->punkty();
+            if (klocki[i]->czyZniszczony())
+                klocki.erase(klocki.begin() + i);   // unique_ptr sam zwalnia pamiec
             break;
         }
     }
 }
 
-bool Gra::wszystkieZbite() const
+std::unique_ptr<Klocek> Gra::stworzKlocek(int typ, float x, float y, int hp) const
 {
-    for (const auto& klocek : klocki) {
-        if (!klocek.czyZniszczony())
-            return false;
-    }
-    return true;
+    if (typ == 1)
+        return std::make_unique<KlocekZloty>(x, y, 130.f, 25.f, hp);
+    return std::make_unique<Klocek>(x, y, 130.f, 25.f, hp);
 }
 
 bool Gra::czyKoniec() const
 {
-    return pilka.czySpadla(600.f) || wszystkieZbite();
+    return pilka.czySpadla(600.f) || klocki.empty();
 }
 
 void Gra::rysuj(sf::RenderTarget& target) const
@@ -68,7 +68,7 @@ void Gra::rysuj(sf::RenderTarget& target) const
     p.rysuj(target);
     pilka.rysuj(target);
     for (const auto& klocek : klocki) {
-        klocek.rysuj(target);
+        klocek->rysuj(target);
     }
 }
 
@@ -83,8 +83,7 @@ StanGry Gra::capture() const
     stan.vy = pilka.wezVy();
 
     for (const auto& klocek : klocki) {
-        if (!klocek.czyZniszczony())
-            stan.bloki.push_back({klocek.wezX(), klocek.wezY(), klocek.wezHp()});
+        stan.bloki.push_back({klocek->wezX(), klocek->wezY(), klocek->wezHp(), klocek->typ()});
     }
     return stan;
 }
@@ -97,7 +96,7 @@ void Gra::restore(const StanGry& stan)
 
     klocki.clear();
     for (const auto& b : stan.bloki)
-        klocki.emplace_back(b.x, b.y, 130.f, 25.f, b.hp);
+        klocki.push_back(stworzKlocek(b.typ, b.x, b.y, b.hp));
 }
 
 int Gra::wezWynik() const

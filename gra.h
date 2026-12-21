@@ -11,10 +11,10 @@ class Gra {
 private:
     paletka p;
     Pilka pilka;
-    std::vector<Klocek> klocki;
+    std::vector<std::unique_ptr<Klocek>> klocki;
 
     void zbudujKlocki();
-    bool wszystkieZbite() const;
+    std::unique_ptr<Klocek> stworzKlocek(int typ, float x, float y, int hp) const;
 
     int wynik = 0;
 
