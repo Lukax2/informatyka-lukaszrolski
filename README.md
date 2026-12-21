@@ -79,3 +79,4 @@ g++ -std=c++17 testy.cpp pilka.cpp paletka.cpp klocek.cpp specjalnyKlocek.cpp ko
 - **2026-12-18** - testy jednostkowe
 - **2026-12-21** - maszyna stanów i enum Opcja w menu
 - **2026-12-21** - unique_ptr w klasie Gra i KlocekZloty
+- **2026-12-21** - testy
