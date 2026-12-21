@@ -5,6 +5,8 @@
 #include "menu.h"
 #include "wyniki.h"
 
+enum class Stan { Menu, Rozgrywka, Wyniki };
+
 int main()
 {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Arkanoid");
@@ -23,9 +25,7 @@ int main()
     sf::Text tekstListy(font, "", 30);
     tekstListy.setPosition({280.f, 150.f});
 
-    bool czy_wMenu = true;
-    bool pokazWyniki = false;
-
+    Stan stan = Stan::Menu;
 
     while (window.isOpen())
     {
@@ -35,72 +35,70 @@ int main()
                 window.close();
 
             if (const auto* klawisz = event->getIf<sf::Event::KeyPressed>()) {
-                if (pokazWyniki) {
+
+                if (stan == Stan::Wyniki) {
                     if (klawisz->code == sf::Keyboard::Key::Escape)
-                        pokazWyniki = false;
-                } else if (czy_wMenu) {
+                        stan = Stan::Menu;
+                }
+                else if (stan == Stan::Menu) {
                     if (klawisz->code == sf::Keyboard::Key::Up)
                         menu.przesunG();
                     if (klawisz->code == sf::Keyboard::Key::Down)
                         menu.przesunD();
 
                     if (klawisz->code == sf::Keyboard::Key::Enter) {
-                        if (menu.getSelectedItem() == 0) {
+                        switch (menu.getOpcja()) {
+                        case Opcja::NowaGra:
                             gra.reset();
-                            czy_wMenu = false;
-                        }
-                        if (menu.getSelectedItem() == 1) {
-                            StanGry stan;
-                            if (stan.loadFromFile("savegame.txt")) {
-                                gra.restore(stan);
-                                czy_wMenu = false;
+                            stan = Stan::Rozgrywka;
+                            break;
+                        case Opcja::Wczytaj: {
+                            StanGry zapis;
+                            if (zapis.loadFromFile("savegame.txt")) {
+                                gra.restore(zapis);
+                                stan = Stan::Rozgrywka;
                             }
+                            break;
                         }
-                        if (menu.getSelectedItem() == 2) {
-                            std::string lista = "Ostatnie wyniki:\n";
-                            std::vector<int> wszystkie = wyniki.wczytaj();
-
-                            int start = 0;
-                            if (wszystkie.size() > 5)
-                                start = wszystkie.size() - 5;
-
-                            for (int i = start; i < wszystkie.size(); i++) {
-                                lista += std::to_string(wszystkie[i]) + "\n";
-                            }
-
-                            tekstListy.setString(lista + "\nEsc - powrot");
-                            pokazWyniki = true;
-                        }
-                        if (menu.getSelectedItem() == 3) {
+                        case Opcja::Wyniki:
+                            tekstListy.setString("Ostatnie wyniki:\n" + wyniki.ostatnieJakoTekst(5) + "\nEsc - powrot");
+                            stan = Stan::Wyniki;
+                            break;
+                        case Opcja::Wyjscie:
                             window.close();
+                            break;
                         }
                     }
-                } else if (klawisz->code == sf::Keyboard::Key::Escape) {
-                    gra.capture().saveToFile("savegame.txt");
-                    czy_wMenu = true;
+                }
+                else if (stan == Stan::Rozgrywka) {
+                    if (klawisz->code == sf::Keyboard::Key::Escape) {
+                        gra.capture().saveToFile("savegame.txt");
+                        stan = Stan::Menu;
+                    }
                 }
             }
         }
 
-        StanWejscia wejscie = sterowanie.odczytaj();
-            if (!czy_wMenu){
-                gra.aktualizuj(wejscie);
+        if (stan == Stan::Rozgrywka) {
+            gra.aktualizuj(sterowanie.odczytaj());
 
-                if (gra.czyKoniec()) {
-                    wyniki.dopisz(gra.wezWynik());
-                    czy_wMenu = true;
-                }
+            if (gra.czyKoniec()) {
+                wyniki.dopisz(gra.wezWynik());
+                stan = Stan::Menu;
             }
+        }
 
         window.clear();
-        if (pokazWyniki) {
-            window.draw(tekstListy);
-        } else if (czy_wMenu) {
+        if (stan == Stan::Menu) {
             menu.draw(window);
-        } else {
+        }
+        else if (stan == Stan::Rozgrywka) {
             gra.rysuj(window);
             tekstWyniku.setString("Wynik: " + std::to_string(gra.wezWynik()));
             window.draw(tekstWyniku);
+        }
+        else if (stan == Stan::Wyniki) {
+            window.draw(tekstListy);
         }
         window.display();
     }

@@ -48,3 +48,8 @@ void Menu::draw(sf::RenderTarget& target) const
         target.draw(tekst);
     }
 }
+
+Opcja Menu::getOpcja() const
+{
+    return static_cast<Opcja>(getSelectedItem());
+}

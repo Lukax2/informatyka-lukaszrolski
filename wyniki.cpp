@@ -22,3 +22,18 @@ std::vector<int> Wyniki::wczytaj() const
     }
     return wyniki;
 }
+
+std::string Wyniki::ostatnieJakoTekst(int ile) const
+{
+    std::vector<int> wszystkie = wczytaj();
+    std::string tekst;
+
+    int start = 0;
+    if ((int)wszystkie.size() > ile)
+        start = (int)wszystkie.size() - ile;
+
+    for (int i = start; i < (int)wszystkie.size(); i++) {
+        tekst += std::to_string(wszystkie[i]) + "\n";
+    }
+    return tekst;
+}

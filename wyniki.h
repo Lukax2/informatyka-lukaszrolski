@@ -11,4 +11,6 @@ public:
 
     void dopisz(int wynik);
     std::vector<int> wczytaj() const;
+
+    std::string ostatnieJakoTekst(int ile) const;
 };
