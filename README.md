@@ -27,29 +27,50 @@
 | `StanGry`     | Dane do zapisu i odczytu gry z pliku (`savegame.txt`)    |
 | `Wyniki`      | Zapis i odczyt listy wyników (`wyniki.txt`)              |
 
+## zależności klas
+```main
+    |-> menu
+    |-> sterowanie -> StanWejscia -> gra
+    |-> wyniki
+    |-> gra
+        |->paletka
+        |->pilka
+        |->vector<unique_ptr<klocek>>
+        |   |-> klocekZloty
+        |
+        |->kolizje
+        |->stanGry
+     ```
+
 ## założenia
 
 - logika gry oddzielone od rysowania i inputów z klawiatury
 - Pola prywatne, publiczne tylko z potrzebnymi metodami
-- Klocki w `std::vector`
+- Klocki w `std::vector<std::unique_ptr<Klocek>>`, zniszczone są od razu usuwane
+- Różne typy klocków przez dziedziczenie i metody `virtual`
 
 ## Gameplay
 - Strzałki góra/dół: wybór W menu, Enter: zatwierdzenie
 - A/D lub strzałki: pruch paletką
 - Esc w grze: zapis i powrót do menu
+- Esc na liście wyników: powrót do menu
 
-## Jak zbudować i uruchomic
-Gra:
+## Jak zbudować i uruchomić
+Wymagania: kompilator C++17, SFML 3, CMake 3.22+ i Ninja (np. z MSYS2 UCRT64).
+
 ```
-g++ -std=c++17 main.cpp gra.cpp stanGry.cpp wyniki.cpp paletka.cpp pilka.cpp sterowanie.cpp kolizje.cpp klocek.cpp specjalnyKlocek.cpp menu.cpp -o arkanoid.exe -lsfml-graphics -lsfml-window -lsfml-system
+cmake -S . -B build -G Ninja
+cmake --build build
+.\arkanoid.exe
 ```
 
-Testy jednostkowe:
-```
-g++ -std=c++17 testy.cpp pilka.cpp paletka.cpp klocek.cpp specjalnyKlocek.cpp kolizje.cpp stanGry.cpp wyniki.cpp -o testy.exe -lsfml-graphics -lsfml-window -lsfml-system
-```
+## Testy
+Testy są w pliku `testy/testy.cpp`. Uruchomienie:
 
-
+```
+cmake --build build
+ctest --test-dir build
+```
 
 ## Plan
 - [x] 1. okno,paletka i piłka
@@ -79,4 +100,5 @@ g++ -std=c++17 testy.cpp pilka.cpp paletka.cpp klocek.cpp specjalnyKlocek.cpp ko
 - **2026-12-18** - testy jednostkowe
 - **2026-12-21** - maszyna stanów i enum Opcja w menu
 - **2026-12-21** - unique_ptr w klasie Gra i KlocekZloty
-- **2026-12-21** - testy
+- **2026-12-21** - unique_ptr w klasie Gra i KlocekZloty
+- **2026-12-22** - CMake i automatyczne testy (ctest)
