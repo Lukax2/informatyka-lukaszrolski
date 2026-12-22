@@ -1,18 +1,19 @@
 #include "gra.h"
 #include "kolizje.h"
 #include "specjalnyKlocek.h"
+#include "stale.h"
 
 Gra::Gra()
-    : p(400.f, 550.f, 100.f, 20.f, 8.f),
-      pilka(400.f, 400.f, 4.f, 3.f, 8.f)
+    : p(PALETKA_X, PALETKA_Y, PALETKA_SZEROKOSC, PALETKA_WYSOKOSC, PALETKA_SZYBKOSC),
+      pilka(PILKA_X, PILKA_Y, PILKA_VX, PILKA_VY, PILKA_PROMIEN)
 {
     zbudujKlocki();
 }
 
 void Gra::reset()
 {
-    p = paletka(400.f, 550.f, 100.f, 20.f, 8.f);
-    pilka = Pilka(400.f, 400.f, 4.f, 3.f, 8.f);
+    p = paletka(PALETKA_X, PALETKA_Y, PALETKA_SZEROKOSC, PALETKA_WYSOKOSC, PALETKA_SZYBKOSC);
+    pilka = Pilka(PILKA_X, PILKA_Y, PILKA_VX, PILKA_VY, PILKA_PROMIEN);
     zbudujKlocki();
     wynik = 0;
 }
@@ -20,11 +21,13 @@ void Gra::reset()
 void Gra::zbudujKlocki()
 {
     klocki.clear();
-    for (int w = 0; w < 7; w++) {
-        for (int k = 0; k < 6; k++) {
+    for (int w = 0; w < LICZBA_RZEDOW; w++) {
+        for (int k = 0; k < LICZBA_KOLUMN; k++) {
             int hp = (w < 1) ? 3 : (w < 3) ? 2 : 1;
             int typ = (w == 0 && k % 2 == 0) ? 1 : 0;
-            klocki.push_back(stworzKlocek(typ, k * 134.f, 50.f + w * 27.f, hp));
+            float x = k * (KLOCEK_SZEROKOSC + ODSTEP_X);
+            float y = MARGINES_GORNY + w * (KLOCEK_WYSOKOSC + ODSTEP_Y);
+            klocki.push_back(stworzKlocek(typ, x, y, hp));
         }
     }
 }
@@ -35,10 +38,10 @@ void Gra::aktualizuj(const StanWejscia& wejscie)
         p.ruchLewo();
     if (wejscie.prawo)
         p.ruchPrawo();
-    p.ograniczDoGranic(800.f);
+    p.ograniczDoGranic(SZEROKOSC_OKNA);
 
     pilka.ruch();
-    pilka.odbijOdScian(800.f);
+    pilka.odbijOdScian(SZEROKOSC_OKNA);
     Kolizje::pilkaPaletka(pilka, p);
 
     for (std::size_t i = 0; i < klocki.size(); i++) {
@@ -54,13 +57,13 @@ void Gra::aktualizuj(const StanWejscia& wejscie)
 std::unique_ptr<Klocek> Gra::stworzKlocek(int typ, float x, float y, int hp) const
 {
     if (typ == 1)
-        return std::make_unique<KlocekZloty>(x, y, 130.f, 25.f, hp);
-    return std::make_unique<Klocek>(x, y, 130.f, 25.f, hp);
+        return std::make_unique<KlocekZloty>(x, y, KLOCEK_SZEROKOSC, KLOCEK_WYSOKOSC, hp);
+    return std::make_unique<Klocek>(x, y, KLOCEK_SZEROKOSC, KLOCEK_WYSOKOSC, hp);
 }
 
 bool Gra::czyKoniec() const
 {
-    return pilka.czySpadla(600.f) || klocki.empty();
+    return pilka.czySpadla(WYSOKOSC_OKNA) || klocki.empty();
 }
 
 void Gra::rysuj(sf::RenderTarget& target) const
@@ -91,8 +94,8 @@ StanGry Gra::capture() const
 void Gra::restore(const StanGry& stan)
 {
     wynik = stan.wynik;
-    p = paletka(stan.paletkaX, 550.f, 100.f, 20.f, 8.f);
-    pilka = Pilka(stan.pilkaX, stan.pilkaY, stan.vx, stan.vy, 8.f);
+    p = paletka(stan.paletkaX, PALETKA_Y, PALETKA_SZEROKOSC, PALETKA_WYSOKOSC, PALETKA_SZYBKOSC);
+    pilka = Pilka(stan.pilkaX, stan.pilkaY, stan.vx, stan.vy, PILKA_PROMIEN);
 
     klocki.clear();
     for (const auto& b : stan.bloki)

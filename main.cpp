@@ -4,21 +4,22 @@
 #include "sterowanie.h"
 #include "menu.h"
 #include "wyniki.h"
+#include "stale.h"
 
 enum class Stan { Menu, Rozgrywka, Wyniki };
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({800, 600}), "Arkanoid");
+    sf::RenderWindow window(sf::VideoMode({static_cast<unsigned int>(SZEROKOSC_OKNA), static_cast<unsigned int>(WYSOKOSC_OKNA)}), "Arkanoid");
     window.setFramerateLimit(60);
 
     Gra gra;
     Sterowanie sterowanie;
-    Menu menu(800.f, 600.f);
-    Wyniki wyniki("wyniki.txt");
+    Menu menu(SZEROKOSC_OKNA, WYSOKOSC_OKNA);
+    Wyniki wyniki(PLIK_WYNIKOW);
 
     sf::Font font;
-    if (!font.openFromFile("arial.ttf"))
+    if (!font.openFromFile(PLIK_CZCIONKI))
         return 1;
     sf::Text tekstWyniku(font, "", 20);
     tekstWyniku.setPosition({10.f, 10.f});
@@ -54,7 +55,7 @@ int main()
                             break;
                         case Opcja::Wczytaj: {
                             StanGry zapis;
-                            if (zapis.loadFromFile("savegame.txt")) {
+                            if (zapis.loadFromFile(PLIK_ZAPISU)) {
                                 gra.restore(zapis);
                                 stan = Stan::Rozgrywka;
                             }
@@ -72,7 +73,7 @@ int main()
                 }
                 else if (stan == Stan::Rozgrywka) {
                     if (klawisz->code == sf::Keyboard::Key::Escape) {
-                        gra.capture().saveToFile("savegame.txt");
+                        gra.capture().saveToFile(PLIK_ZAPISU);
                         stan = Stan::Menu;
                     }
                 }

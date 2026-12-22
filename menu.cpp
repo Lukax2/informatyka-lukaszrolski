@@ -1,12 +1,13 @@
 #include "menu.h"
+#include "stale.h"
 #include <iostream>
 
 Menu::Menu(float width, float height)
 {
     wybrana = 0;
 
-    if (!font.openFromFile("arial.ttf")) {
-        std::cout << "Brak czcionki arial.ttf\n";
+    if (!font.openFromFile(PLIK_CZCIONKI)) {
+        std::cout << "Brak czcionki\n";
     }
 }
 
@@ -14,14 +15,14 @@ void Menu::przesunG()
 {
     wybrana--;
     if (wybrana < 0) {
-        wybrana = 3;
+        wybrana = LICZBA_OPCJI - 1;
     }
 }
 
 void Menu::przesunD()
 {
     wybrana++;
-    if (wybrana > 3) {
+    if (wybrana >= LICZBA_OPCJI) {
         wybrana = 0;
     }
 }
@@ -33,9 +34,9 @@ int Menu::getSelectedItem() const
 
 void Menu::draw(sf::RenderTarget& target) const
 {
-    const char* napisy[4] = {"Nowa gra", "Wczytaj gre", "Ostatnie wyniki", "Wyjscie"};
+    const char* napisy[LICZBA_OPCJI] = {"Nowa gra", "Wczytaj gre", "Ostatnie wyniki", "Wyjscie"};
 
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < LICZBA_OPCJI; i++) {
         sf::Text tekst(font, napisy[i]);
         tekst.setPosition({270.f, 150.f + i * 80.f});
 
